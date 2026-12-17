@@ -5,14 +5,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.testng.Assert;
-
-import java.text.MessageFormat;
 
 public class BrowserSetup extends BasePage {
 
     public static String browser = null;
-    private static final String CHROME_WIN = "src\\test\\java\\BrowserDirectory\\chromedriver.exe";
+    private static final String CHROME_WIN = "src\\test\\java\\browserDirectory\\chromedriver.exe";
     private static final String EDGE = "src\\test\\java\\BrowserDirectory\\MicrosoftWebDriver.exe";
     private static final String FIREFOX_WIN = "src\\test\\java\\BrowserDirectory\\geckodriver.exe";
     private static final String CHROME_MAC = "src/test/java/BrowserDirectory/chromedriver-Mac";
@@ -28,8 +25,12 @@ public class BrowserSetup extends BasePage {
      */
     public void selectBrowser() {
         browser = LoadProp.getProperty("Browser");
+        if (browser == null || browser.trim().isEmpty()) {
+            throw new IllegalArgumentException("Browser is not configured in TestData.properties");
+        }
+        browser = browser.trim();
 
-        if (browser.equalsIgnoreCase("Chrome")) {
+        if (browser.equalsIgnoreCase("Chrome") || browser.equalsIgnoreCase("chromeWindows")) {
             //System.setProperty("webdriver.chrome.driver", CHROME_WIN);
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
@@ -51,10 +52,8 @@ public class BrowserSetup extends BasePage {
             chromeOptions.addArguments("--headless");
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver(chromeOptions);
-        } else if (browser.equalsIgnoreCase("api")) {
-
         } else {
-            Assert.fail(MessageFormat.format("Wrong Browser: {0}", browser));
+            throw new IllegalArgumentException("Unsupported browser: " + browser);
         }
     }
 }

@@ -1,0 +1,54 @@
+-------------------------------------------------------------------------------
+Test set: mission.RunnerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 6.475 s <<< FAILURE! -- in mission.RunnerTest
+mission.RunnerTest.feature["Should see LIST USERS of all existing users", "API test"](1) -- Time elapsed: 1.284 s <<< FAILURE!
+java.lang.AssertionError: expected:<429> but was:<200>
+	at org.testng.AssertJUnit.fail(AssertJUnit.java:65)
+	at org.testng.AssertJUnit.failNotEquals(AssertJUnit.java:467)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:88)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:318)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:328)
+	at mission.Steps.API.APIStepDefinition.iGetTheDefaultListOfUsers(APIStepDefinition.java:42)
+	at ✽.I get the default list of users from Page 1(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:5)
+
+mission.RunnerTest.feature["Should see SINGLE USER data", "API test"](2) -- Time elapsed: 0.431 s <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "com.google.gson.JsonElement.getAsInt()" because the return value of "com.google.gson.JsonObject.get(String)" is null
+	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
+	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
+	at ✽.I make a search for user 3(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:11)
+
+mission.RunnerTest.feature["Should see SINGLE USER NOT FOUND error code", "API test"](3) -- Time elapsed: 0.246 s <<< FAILURE!
+java.lang.NullPointerException: Cannot invoke "com.google.gson.JsonElement.getAsInt()" because the return value of "com.google.gson.JsonObject.get(String)" is null
+	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
+	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
+	at ✽.I make a search for user 55(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:18)
+
+mission.RunnerTest.feature["CREATE a user", "API test"](4) -- Time elapsed: 0.007 s <<< FAILURE!
+java.lang.RuntimeException: File not found: TestData/createUser.json
+	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
+	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
+	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
+	at ✽.I create a user with following "Peter" "Manager"(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
+
+mission.RunnerTest.feature["CREATE a user", "API test"](5) -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.RuntimeException: File not found: TestData/createUser.json
+	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
+	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
+	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
+	at ✽.I create a user with following "Liza" "Sales"(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
+
+mission.RunnerTest.feature["LOGIN - SUCCESSFUL by a user", "API test"](6) -- Time elapsed: 0.006 s <<< FAILURE!
+java.lang.RuntimeException: File not found: TestData/loginData.json
+	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
+	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
+	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
+	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:35)
+
+mission.RunnerTest.feature["LOGIN - UNSUCCESSFUL by a user", "API test"](7) -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.RuntimeException: File not found: TestData/loginData.json
+	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
+	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
+	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
+	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:42)
+
