@@ -55,11 +55,11 @@ function toggleAllBoxes() {
 <body>
 <h2 align='center'>Surefire test</h2><table border='1' align="center">
 <tr>
-<td>Tests passed/Failed/Skipped:</td><td>1/7/0</td>
+<td>Tests passed/Failed/Skipped:</td><td>3/5/0</td>
 </tr><tr>
-<td>Started on:</td><td>Mon Dec 14 09:41:28 IST 2026</td>
+<td>Started on:</td><td>Thu Dec 17 12:08:06 IST 2026</td>
 </tr>
-<tr><td>Total time:</td><td>5 seconds (5942 ms)</td>
+<tr><td>Total time:</td><td>11 seconds (11841 ms)</td>
 </tr><tr>
 <td>Included groups:</td><td></td>
 </tr><tr>
@@ -76,111 +76,89 @@ function toggleAllBoxes() {
 <td><b>Instance</b></td>
 </tr>
 <tr>
-<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see SINGLE USER data", "API test"</td>
-<td><div><pre>java.lang.NullPointerException: Cannot invoke &quot;com.google.gson.JsonElement.getAsInt()&quot; because the return value of &quot;com.google.gson.JsonObject.get(String)&quot; is null
-	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
-	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
-	at ✽.I make a search for user 3(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:11)
-</pre></div><a href='#' onClick='toggleBox("stack-trace45790744", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace45790744'><pre>java.lang.NullPointerException: Cannot invoke &quot;com.google.gson.JsonElement.getAsInt()&quot; because the return value of &quot;com.google.gson.JsonObject.get(String)&quot; is null
-	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
-	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
-	at ✽.I make a search for user 3(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:11)
-</pre></div></td>
-<td>0</td>
-<td>mission.RunnerTest@38ba6ce3</td></tr>
-<tr>
-<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "CREATE a user", "API test"</td>
-<td><div><pre>java.lang.RuntimeException: File not found: TestData/createUser.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
-	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
-	at ✽.I create a user with following &quot;Peter&quot; &quot;Manager&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
-</pre></div><a href='#' onClick='toggleBox("stack-trace2121744549", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace2121744549'><pre>java.lang.RuntimeException: File not found: TestData/createUser.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
-	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
-	at ✽.I create a user with following &quot;Peter&quot; &quot;Manager&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
-</pre></div></td>
-<td>0</td>
-<td>mission.RunnerTest@38ba6ce3</td></tr>
-<tr>
-<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see LIST USERS of all existing users", "API test"</td>
-<td><div><pre>java.lang.AssertionError: expected:&lt;429&gt; but was:&lt;200&gt;
-	at mission.Steps.API.APIStepDefinition.iGetTheDefaultListOfUsers(APIStepDefinition.java:42)
-	at ✽.I get the default list of users from Page 1(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:5)
-... Removed 5 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1918203718", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1918203718'><pre>java.lang.AssertionError: expected:&lt;429&gt; but was:&lt;200&gt;
+<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see SINGLE USER NOT FOUND error code", "API test"</td>
+<td><div><pre>java.lang.AssertionError: expected:&lt;429&gt; but was:&lt;404&gt;
+	at mission.steps.API.APIStepDefinition.iReceiveErrorCodeInResponse(APIStepDefinition.java:157)
+	at ✽.I receive error code 404 in response(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:19)
+... Removed 5 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace2015215172", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace2015215172'><pre>java.lang.AssertionError: expected:&lt;429&gt; but was:&lt;404&gt;
 	at org.testng.AssertJUnit.fail(AssertJUnit.java:65)
 	at org.testng.AssertJUnit.failNotEquals(AssertJUnit.java:467)
 	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:88)
 	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:318)
 	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:328)
-	at mission.Steps.API.APIStepDefinition.iGetTheDefaultListOfUsers(APIStepDefinition.java:42)
-	at ✽.I get the default list of users from Page 1(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:5)
-</pre></div></td>
-<td>1</td>
-<td>mission.RunnerTest@38ba6ce3</td></tr>
-<tr>
-<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see SINGLE USER NOT FOUND error code", "API test"</td>
-<td><div><pre>java.lang.NullPointerException: Cannot invoke &quot;com.google.gson.JsonElement.getAsInt()&quot; because the return value of &quot;com.google.gson.JsonObject.get(String)&quot; is null
-	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
-	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
-	at ✽.I make a search for user 55(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:18)
-</pre></div><a href='#' onClick='toggleBox("stack-trace1657521272", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1657521272'><pre>java.lang.NullPointerException: Cannot invoke &quot;com.google.gson.JsonElement.getAsInt()&quot; because the return value of &quot;com.google.gson.JsonObject.get(String)&quot; is null
-	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
-	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
-	at ✽.I make a search for user 55(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:18)
-</pre></div></td>
-<td>0</td>
-<td>mission.RunnerTest@38ba6ce3</td></tr>
-<tr>
-<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "LOGIN - UNSUCCESSFUL by a user", "API test"</td>
-<td><div><pre>java.lang.RuntimeException: File not found: TestData/loginData.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
-	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
-	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:42)
-</pre></div><a href='#' onClick='toggleBox("stack-trace483589979", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace483589979'><pre>java.lang.RuntimeException: File not found: TestData/loginData.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
-	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
-	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:42)
-</pre></div></td>
-<td>0</td>
-<td>mission.RunnerTest@38ba6ce3</td></tr>
-<tr>
-<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "LOGIN - SUCCESSFUL by a user", "API test"</td>
-<td><div><pre>java.lang.RuntimeException: File not found: TestData/loginData.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
-	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
-	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:35)
-</pre></div><a href='#' onClick='toggleBox("stack-trace1231864343", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace1231864343'><pre>java.lang.RuntimeException: File not found: TestData/loginData.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
-	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
-	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:35)
+	at mission.steps.API.APIStepDefinition.iReceiveErrorCodeInResponse(APIStepDefinition.java:157)
+	at ✽.I receive error code 404 in response(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:19)
 </pre></div></td>
 <td>0</td>
 <td>mission.RunnerTest@38ba6ce3</td></tr>
 <tr>
 <td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "CREATE a user", "API test"</td>
-<td><div><pre>java.lang.RuntimeException: File not found: TestData/createUser.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
-	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
-	at ✽.I create a user with following &quot;Liza&quot; &quot;Sales&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
-</pre></div><a href='#' onClick='toggleBox("stack-trace2120344156", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
-<div class='stack-trace' id='stack-trace2120344156'><pre>java.lang.RuntimeException: File not found: TestData/createUser.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
-	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
-	at ✽.I create a user with following &quot;Liza&quot; &quot;Sales&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
+<td><div><pre>java.lang.AssertionError: Expected Status code as 210 but found429 expected [201] but found [429]
+	at mission.steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:165)
+	at ✽.I create a user with following &quot;Liza&quot; &quot;Sales&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:23)
+... Removed 6 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1920199", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1920199'><pre>java.lang.AssertionError: Expected Status code as 210 but found429 expected [201] but found [429]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1578)
+	at org.testng.Assert.assertEqualsImpl(Assert.java:150)
+	at org.testng.Assert.assertEquals(Assert.java:132)
+	at org.testng.Assert.assertEquals(Assert.java:1419)
+	at org.testng.Assert.assertEquals(Assert.java:1383)
+	at mission.steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:165)
+	at ✽.I create a user with following &quot;Liza&quot; &quot;Sales&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:23)
+</pre></div></td>
+<td>0</td>
+<td>mission.RunnerTest@38ba6ce3</td></tr>
+<tr>
+<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "CREATE a user", "API test"</td>
+<td><div><pre>java.lang.AssertionError: Expected Status code as 210 but found429 expected [201] but found [429]
+	at mission.steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:165)
+	at ✽.I create a user with following &quot;Peter&quot; &quot;Manager&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:23)
+... Removed 6 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1483972190", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1483972190'><pre>java.lang.AssertionError: Expected Status code as 210 but found429 expected [201] but found [429]
+	at org.testng.Assert.fail(Assert.java:111)
+	at org.testng.Assert.failNotEquals(Assert.java:1578)
+	at org.testng.Assert.assertEqualsImpl(Assert.java:150)
+	at org.testng.Assert.assertEquals(Assert.java:132)
+	at org.testng.Assert.assertEquals(Assert.java:1419)
+	at org.testng.Assert.assertEquals(Assert.java:1383)
+	at mission.steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:165)
+	at ✽.I create a user with following &quot;Peter&quot; &quot;Manager&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:23)
+</pre></div></td>
+<td>0</td>
+<td>mission.RunnerTest@38ba6ce3</td></tr>
+<tr>
+<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "LOGIN - SUCCESSFUL by a user", "API test"</td>
+<td><div><pre>java.lang.AssertionError: expected:&lt;200&gt; but was:&lt;429&gt;
+	at mission.steps.API.APIStepDefinition.iShouldGetAResponseCodeOf(APIStepDefinition.java:230)
+	at ✽.I should get a response code of 200(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:38)
+... Removed 5 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace2103527052", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace2103527052'><pre>java.lang.AssertionError: expected:&lt;200&gt; but was:&lt;429&gt;
+	at org.testng.AssertJUnit.fail(AssertJUnit.java:65)
+	at org.testng.AssertJUnit.failNotEquals(AssertJUnit.java:467)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:88)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:318)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:328)
+	at mission.steps.API.APIStepDefinition.iShouldGetAResponseCodeOf(APIStepDefinition.java:230)
+	at ✽.I should get a response code of 200(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:38)
+</pre></div></td>
+<td>0</td>
+<td>mission.RunnerTest@38ba6ce3</td></tr>
+<tr>
+<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "LOGIN - UNSUCCESSFUL by a user", "API test"</td>
+<td><div><pre>java.lang.AssertionError: expected:&lt;400&gt; but was:&lt;429&gt;
+	at mission.steps.API.APIStepDefinition.iShouldGetAResponseCodeOf(APIStepDefinition.java:230)
+	at ✽.I should get a response code of 400(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:45)
+... Removed 5 stack frames</pre></div><a href='#' onClick='toggleBox("stack-trace1582427182", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1582427182'><pre>java.lang.AssertionError: expected:&lt;400&gt; but was:&lt;429&gt;
+	at org.testng.AssertJUnit.fail(AssertJUnit.java:65)
+	at org.testng.AssertJUnit.failNotEquals(AssertJUnit.java:467)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:88)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:318)
+	at org.testng.AssertJUnit.assertEquals(AssertJUnit.java:328)
+	at mission.steps.API.APIStepDefinition.iShouldGetAResponseCodeOf(APIStepDefinition.java:230)
+	at ✽.I should get a response code of 400(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:45)
 </pre></div></td>
 <td>0</td>
 <td>mission.RunnerTest@38ba6ce3</td></tr>
@@ -197,6 +175,16 @@ function toggleAllBoxes() {
 <td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see the list of users with DELAYED RESPONSE", "API test"</td>
 <td></td>
 <td>3</td>
+<td>mission.RunnerTest@38ba6ce3</td></tr>
+<tr>
+<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see LIST USERS of all existing users", "API test"</td>
+<td></td>
+<td>4</td>
+<td>mission.RunnerTest@38ba6ce3</td></tr>
+<tr>
+<td title='mission.RunnerTest.feature()'><b>feature</b><br>Test class: mission.RunnerTest<br>Test method: Runs Cucumber Feature<br>Parameters: "Should see SINGLE USER data", "API test"</td>
+<td></td>
+<td>0</td>
 <td>mission.RunnerTest@38ba6ce3</td></tr>
 </table><p>
 </body>

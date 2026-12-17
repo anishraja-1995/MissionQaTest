@@ -3,6 +3,7 @@ package Utilities;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.filter.log.LogDetail;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 import io.restassured.http.ContentType;
@@ -18,7 +19,9 @@ public class SpecBuilder {
 
         return new RequestSpecBuilder()
                 .setBaseUri(LoadProp.getProperty("base.url"))
+                .addHeader("x-api-key", "REQRES_API_KEY")
                 .setContentType(ContentType.JSON)
+                .log(LogDetail.URI)
                 .build();
     }
 

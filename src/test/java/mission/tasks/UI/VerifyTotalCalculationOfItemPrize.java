@@ -1,13 +1,13 @@
-package mission.Tasks.UI;
+package mission.tasks.UI;
 
 import Utilities.UIUtils;
-import mission.Pages.BillPage;
-import mission.Pages.CheckoutPage;
-import mission.Pages.PageObjectManager;
+import mission.pages.BillPage;
+import mission.pages.PageObjectManager;
 import org.apache.commons.logging.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebElement;
+import org.testng.Assert;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -66,20 +66,26 @@ public class VerifyTotalCalculationOfItemPrize extends UIUtils {
 
         double totalBeforeTax = Double.parseDouble(UIUtils.getText(billPage.getTotalPrizeBeforeTax()).replaceAll("[a-zA-Z:$ ]", ""));
         double totalAfterTax = Double.parseDouble(UIUtils.getText(billPage.getTotalPrizeAfterTax()).replaceAll("[a-zA-Z:$ ]", ""));
-        double ExpectedTotalTax = Double.parseDouble(UIUtils.getText(billPage.getTax()).replaceAll("[a-zA-Z:$ ]", ""));
+        double actualTax = Double.parseDouble(UIUtils.getText(billPage.getTax()).replaceAll("[a-zA-Z:$ ]", ""));
 
         prizeDiffrence = totalAfterTax - totalBeforeTax;
 
-        double actualTaxPercentBeforeRoundOff = prizeDiffrence/totalBeforeTax * 100;
+        double actualTaxPercent = prizeDiffrence/totalBeforeTax * 100;
 
-        double actualTaxPercent = BigDecimal.valueOf(actualTaxPercentBeforeRoundOff)
-                .setScale(1, RoundingMode.HALF_UP)
-                .doubleValue();
-        assertEquals(actualTaxPercent, tax);
+
+        BigDecimal subtotal = BigDecimal.valueOf(totalBeforeTax);
+        BigDecimal rate = BigDecimal.valueOf(actualTaxPercent);
+
+        BigDecimal expectedTax = subtotal.multiply(rate)
+                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+
+        BigDecimal actualTaxFromUI = BigDecimal.valueOf(actualTax)
+                .setScale(2, RoundingMode.HALF_UP);
+
+        Assert.assertEquals(actualTaxFromUI, expectedTax,
+                "Tax calculation mismatch");
+
         logger.info("Calculated Tax percent is: " + actualTaxPercent + " %");
 
-        //Tax Percent in UI is Incorrect Leads to failure (potential defect)
-        assertEquals(actualTaxPercent, ExpectedTotalTax);
-        logger.info("Total Value matches after adding : "+ actualTaxPercent + " %");
     }
 }

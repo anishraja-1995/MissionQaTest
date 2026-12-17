@@ -1,14 +1,8 @@
-package mission.Tasks.UI;
+package mission.tasks.UI;
 
 import Utilities.UIUtils;
-import mission.Pages.HomePageObjects;
-import mission.Pages.LoginPage;
-import mission.Pages.PageObjectManager;
-import org.openqa.selenium.WebDriver;
-
-import java.util.Map;
-
-import static mission.BasePage.driver;
+import mission.pages.LoginPage;
+import mission.pages.PageObjectManager;
 
 public class Login extends UIUtils {
 

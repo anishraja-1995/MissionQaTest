@@ -1,15 +1,13 @@
-package mission.Tasks.API;
+package mission.tasks.API;
 
+import Utilities.SpecBuilder;
 import com.google.gson.*;
 import com.google.gson.reflect.TypeToken;
-import io.cucumber.java.it.Data;
 import io.restassured.builder.ResponseBuilder;
 import io.restassured.config.HttpClientConfig;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.response.Response;
-import io.restassured.specification.RequestSpecification;
-import mission.JsonToPojo.UserData;
-import mission.LoadProp;
+import mission.jsonToPojo.UserData;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -17,15 +15,14 @@ import java.util.List;
 
 import static io.restassured.RestAssured.given;
 
-public class GetUsers {
+public class GetUsers  extends SpecBuilder {
 
 
     public static Response withPageNo(int page) {
 
         return given()
-                .baseUri(LoadProp.getProperty("base.url"))
+                .spec(SpecBuilder.getRequestSpec())
                 .queryParam("page", page)
-                .header("Accept", "application/json")
                 .when()
                 .get("/api/users")
                 .then()
@@ -36,10 +33,21 @@ public class GetUsers {
     public static Response fromPage() {
 
         return given()
-                .baseUri(LoadProp.getProperty("base.url"))
-                .header("Accept", "application/json")
+                .spec(SpecBuilder.getRequestSpec())
                 .when()
                 .get("/api/users")
+                .then()
+                .extract()
+                .response();
+    }
+
+    public static Response byId(int userId) {
+
+        return given()
+                .spec(SpecBuilder.getRequestSpec())
+                .when()
+                .pathParam("id", userId)
+                .get("/api/users/{id}")
                 .then()
                 .extract()
                 .response();
@@ -101,40 +109,18 @@ public class GetUsers {
     }
 
 
-    public static UserData getUserById(int userId) {
+    public static Response getUserById(int userId) {
 
-        Response response = GetUsers.fromPage();
+        Response response  =    given()
+                .spec(SpecBuilder.getRequestSpec())
+                .when()
+                .pathParam("id", userId)
+                .get("/api/users/{id}")
+                .then()
+                .extract()
+                .response();
+        return response;
 
-        JsonObject json = JsonParser.parseString(
-                response.asString()).getAsJsonObject();
-
-        int totalPages = json.get("total_pages").getAsInt();
-
-        Gson gson = new Gson();
-
-        for (int page = 1; page <= totalPages; page++) {
-
-            response = GetUsers.withPageNo(page);
-
-            json = JsonParser.parseString(
-                    response.asString()).getAsJsonObject();
-
-            JsonArray dataArray = json.getAsJsonArray("data");
-
-            for (JsonElement element : dataArray) {
-
-                JsonObject userObject = element.getAsJsonObject();
-
-                int id = userObject.get("id").getAsInt();
-
-                if (id == userId) {
-
-                    return gson.fromJson(userObject, UserData.class);
-                }
-            }
-        }
-
-        return null;
     }
 
 
@@ -199,9 +185,8 @@ public class GetUsers {
                         .setParam("http.connection.timeout", 10000));
 
         return given()
-                .baseUri(LoadProp.getProperty("base.url"))
+                .spec(SpecBuilder.getRequestSpec())
                 .config(config)
-                .header("Accept", "application/json")
                 .queryParam("delay", 3)
                 .when()
                 .get("/api/users")

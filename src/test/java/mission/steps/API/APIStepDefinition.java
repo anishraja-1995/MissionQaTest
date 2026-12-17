@@ -1,5 +1,6 @@
-package mission.Steps.API;
+package mission.steps.API;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.cucumber.datatable.DataTable;
@@ -9,11 +10,10 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
-import mission.HomePage;
-import mission.JsonToPojo.UserData;
-import mission.Tasks.API.CreateUser;
-import mission.Tasks.API.GetUsers;
-import mission.Tasks.API.LoginUser;
+import mission.jsonToPojo.UserData;
+import mission.tasks.API.CreateUser;
+import mission.tasks.API.GetUsers;
+import mission.tasks.API.LoginUser;
 import org.apache.commons.logging.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -119,18 +119,25 @@ public class APIStepDefinition {
     @Given("I make a search for user {int}")
     public void iMakeASearchForUser(int userId) {
 
-        data =  GetUsers.getUserById(userId);
-        response =  GetUsers.getUserByIdWithResponse(userId);
-        logger.info("Getting Desired User : " + data);
+        response = GetUsers.getUserById(userId);
 
-        logger.info("statusss Code : "+response.getStatusCode());
+        Gson gson = new Gson();
 
+        JsonObject  json = JsonParser.parseString(
+                response.asString()).getAsJsonObject();
 
-
+        JsonObject dataObject = json.getAsJsonObject("data");
+        data = gson.fromJson(dataObject, UserData.class);
     }
 
     @Then("I should see the following user data")
     public void IShouldSeeFollowingUserData(DataTable dataTable) {
+
+        Assert.assertEquals(
+                response.getStatusCode(),
+                200,
+                "Expected status code 200 but received a different status code"
+        );
 
         List<Map<String, String>> expectedUser =
                 dataTable.asMaps(String.class, String.class);
@@ -145,15 +152,21 @@ public class APIStepDefinition {
     }
 
     @Then("I receive error code {int} in response")
-    public void iReceiveErrorCodeInResponse(int responseCode) {
-           assertEquals(response.getStatusCode(), responseCode);
-           logger.info("The Status Code is : " + responseCode);
+    public void iReceiveErrorCodeInResponse(int expectedResponseCode) {
+
+           assertEquals(response.getStatusCode(), expectedResponseCode);
+           logger.info("The Status Code is : " + response.getStatusCode());
     }
 
     @Given("I create a user with following {string} {string}")
     public void iCreateUserWithFollowing(String sUsername, String sJob) {
 
         response = CreateUser.createUser(sUsername, sJob);
+        Assert.assertEquals(
+                response.getStatusCode(),
+                201,
+                "Expected Status code as 210 but found" + response.getStatusCode()
+        );
     }
 
     @Then("response should contain the following data")
@@ -180,8 +193,8 @@ public class APIStepDefinition {
 
     }
 
-    @Given("I login unsuccessfully with the following data")
-    public void iLoginSuccesfullyWithFollowingData(DataTable dataTable) {
+    @Given("I login with the following data")
+    public void iLoginWithFollowingData(DataTable dataTable) {
 
         List<Map<String, String>> loginData = dataTable.asMaps();
         String email = loginData.get(0).get("Email");

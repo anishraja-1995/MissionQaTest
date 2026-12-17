@@ -1,5 +1,5 @@
 
-package mission.JsonToPojo;
+package mission.jsonToPojo;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

@@ -1,8 +1,8 @@
-package mission.Tasks.UI;
+package mission.tasks.UI;
 
 import Utilities.UIUtils;
-import mission.Pages.HomePageObjects;
-import mission.Pages.PageObjectManager;
+import mission.pages.HomePageObjects;
+import mission.pages.PageObjectManager;
 import org.apache.commons.logging.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

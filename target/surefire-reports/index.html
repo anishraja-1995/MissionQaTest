@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite, 7 failed tests</span>
+      <span class="top-banner-font-1">1 suite, 5 failed tests</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -92,7 +92,7 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">8 methods, 7 failed,   1 passed</span>
+                    <span class="method-stats">8 methods, 5 failed,   3 passed</span>
                   </li>
                   <li>
                     <span class="method-list-title failed">Failed methods</span>
@@ -103,7 +103,7 @@
                     <div class="method-list-content failed suite-Surefire_suite">
                       <span>
                         <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see SINGLE USER data&quot;, &quot;API test&quot;)">feature("Should see SINGLE USER data", "API test")</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see SINGLE USER NOT FOUND error code&quot;, &quot;API test&quot;)">feature("Should see SINGLE USER NOT FOUND error code", "API test")</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
@@ -113,17 +113,7 @@
                       <br/>
                       <span>
                         <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see LIST USERS of all existing users&quot;, &quot;API test&quot;)">feature("Should see LIST USERS of all existing users", "API test")</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see SINGLE USER NOT FOUND error code&quot;, &quot;API test&quot;)">feature("Should see SINGLE USER NOT FOUND error code", "API test")</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;LOGIN - UNSUCCESSFUL by a user&quot;, &quot;API test&quot;)">feature("LOGIN - UNSUCCESSFUL by a user", "API test")</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;CREATE a user&quot;, &quot;API test&quot;)">feature("CREATE a user", "API test")</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                       <span>
@@ -133,7 +123,7 @@
                       <br/>
                       <span>
                         <img src="failed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;CREATE a user&quot;, &quot;API test&quot;)">feature("CREATE a user", "API test")</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;LOGIN - UNSUCCESSFUL by a user&quot;, &quot;API test&quot;)">feature("LOGIN - UNSUCCESSFUL by a user", "API test")</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content failed suite-Surefire_suite -->
@@ -148,6 +138,16 @@
                       <span>
                         <img src="passed.png" width="3%"/>
                         <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see the list of users with DELAYED RESPONSE&quot;, &quot;API test&quot;)">feature("Should see the list of users with DELAYED RESPONSE", "API test")</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see LIST USERS of all existing users&quot;, &quot;API test&quot;)">feature("Should see LIST USERS of all existing users", "API test")</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Surefire_suite" title="mission.RunnerTest" class="method navigator-link" hash-for-method="feature(&quot;Should see SINGLE USER data&quot;, &quot;API test&quot;)">feature("Should see SINGLE USER data", "API test")</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content passed suite-Surefire_suite -->
@@ -170,15 +170,14 @@
             <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="feature(&quot;Should see SINGLE USER data&quot;, &quot;API test&quot;)">
-                  </a> <!-- feature("Should see SINGLE USER data", "API test") -->
+                  <a name="feature(&quot;Should see SINGLE USER NOT FOUND error code&quot;, &quot;API test&quot;)">
+                  </a> <!-- feature("Should see SINGLE USER NOT FOUND error code", "API test") -->
                   <span class="method-name">feature</span>
-                  <span class="parameters">("Should see SINGLE USER data","API test")</span>
-                  <div class="stack-trace">java.lang.NullPointerException: Cannot invoke &quot;com.google.gson.JsonElement.getAsInt()&quot; because the return value of &quot;com.google.gson.JsonObject.get(String)&quot; is null
-	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
-	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
-	at ✽.I make a search for user 3(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:11)
-
+                  <span class="parameters">("Should see SINGLE USER NOT FOUND error code","API test")</span>
+                  <div class="stack-trace">java.lang.AssertionError: expected:&lt;429&gt; but was:&lt;404&gt;
+	at mission.steps.API.APIStepDefinition.iReceiveErrorCodeInResponse(APIStepDefinition.java:157)
+	at ✽.I receive error code 404 in response(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:19)
+... Removed 5 stack frames
 </div> <!-- stack-trace -->
                   <em>
 (Runs Cucumber Feature)                  </em>
@@ -190,12 +189,10 @@
                   </a> <!-- feature("CREATE a user", "API test") -->
                   <span class="method-name">feature</span>
                   <span class="parameters">("CREATE a user","API test")</span>
-                  <div class="stack-trace">java.lang.RuntimeException: File not found: TestData/createUser.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
-	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
-	at ✽.I create a user with following &quot;Peter&quot; &quot;Manager&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
-
+                  <div class="stack-trace">java.lang.AssertionError: Expected Status code as 210 but found429 expected [201] but found [429]
+	at mission.steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:165)
+	at ✽.I create a user with following &quot;Liza&quot; &quot;Sales&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:23)
+... Removed 6 stack frames
 </div> <!-- stack-trace -->
                   <em>
 (Runs Cucumber Feature)                  </em>
@@ -203,47 +200,14 @@
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="feature(&quot;Should see LIST USERS of all existing users&quot;, &quot;API test&quot;)">
-                  </a> <!-- feature("Should see LIST USERS of all existing users", "API test") -->
+                  <a name="feature(&quot;CREATE a user&quot;, &quot;API test&quot;)">
+                  </a> <!-- feature("CREATE a user", "API test") -->
                   <span class="method-name">feature</span>
-                  <span class="parameters">("Should see LIST USERS of all existing users","API test")</span>
-                  <div class="stack-trace">java.lang.AssertionError: expected:&lt;429&gt; but was:&lt;200&gt;
-	at mission.Steps.API.APIStepDefinition.iGetTheDefaultListOfUsers(APIStepDefinition.java:42)
-	at ✽.I get the default list of users from Page 1(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:5)
-... Removed 5 stack frames
-</div> <!-- stack-trace -->
-                  <em>
-(Runs Cucumber Feature)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="feature(&quot;Should see SINGLE USER NOT FOUND error code&quot;, &quot;API test&quot;)">
-                  </a> <!-- feature("Should see SINGLE USER NOT FOUND error code", "API test") -->
-                  <span class="method-name">feature</span>
-                  <span class="parameters">("Should see SINGLE USER NOT FOUND error code","API test")</span>
-                  <div class="stack-trace">java.lang.NullPointerException: Cannot invoke &quot;com.google.gson.JsonElement.getAsInt()&quot; because the return value of &quot;com.google.gson.JsonObject.get(String)&quot; is null
-	at mission.Tasks.API.GetUsers.getUserById(GetUsers.java:111)
-	at mission.Steps.API.APIStepDefinition.iMakeASearchForUser(APIStepDefinition.java:122)
-	at ✽.I make a search for user 55(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:18)
-
-</div> <!-- stack-trace -->
-                  <em>
-(Runs Cucumber Feature)                  </em>
-                </div> <!-- method-content -->
-              </div> <!-- method -->
-              <div class="method">
-                <div class="method-content">
-                  <a name="feature(&quot;LOGIN - UNSUCCESSFUL by a user&quot;, &quot;API test&quot;)">
-                  </a> <!-- feature("LOGIN - UNSUCCESSFUL by a user", "API test") -->
-                  <span class="method-name">feature</span>
-                  <span class="parameters">("LOGIN - UNSUCCESSFUL by a user","API test")</span>
-                  <div class="stack-trace">java.lang.RuntimeException: File not found: TestData/loginData.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
-	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
-	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:42)
-
+                  <span class="parameters">("CREATE a user","API test")</span>
+                  <div class="stack-trace">java.lang.AssertionError: Expected Status code as 210 but found429 expected [201] but found [429]
+	at mission.steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:165)
+	at ✽.I create a user with following &quot;Peter&quot; &quot;Manager&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:23)
+... Removed 6 stack frames
 </div> <!-- stack-trace -->
                   <em>
 (Runs Cucumber Feature)                  </em>
@@ -255,12 +219,10 @@
                   </a> <!-- feature("LOGIN - SUCCESSFUL by a user", "API test") -->
                   <span class="method-name">feature</span>
                   <span class="parameters">("LOGIN - SUCCESSFUL by a user","API test")</span>
-                  <div class="stack-trace">java.lang.RuntimeException: File not found: TestData/loginData.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.LoginUser.login(LoginUser.java:16)
-	at mission.Steps.API.APIStepDefinition.iLoginSuccesfullyWithFollowingData(APIStepDefinition.java:191)
-	at ✽.I login unsuccessfully with the following data(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:35)
-
+                  <div class="stack-trace">java.lang.AssertionError: expected:&lt;200&gt; but was:&lt;429&gt;
+	at mission.steps.API.APIStepDefinition.iShouldGetAResponseCodeOf(APIStepDefinition.java:230)
+	at ✽.I should get a response code of 200(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:38)
+... Removed 5 stack frames
 </div> <!-- stack-trace -->
                   <em>
 (Runs Cucumber Feature)                  </em>
@@ -268,16 +230,14 @@
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="feature(&quot;CREATE a user&quot;, &quot;API test&quot;)">
-                  </a> <!-- feature("CREATE a user", "API test") -->
+                  <a name="feature(&quot;LOGIN - UNSUCCESSFUL by a user&quot;, &quot;API test&quot;)">
+                  </a> <!-- feature("LOGIN - UNSUCCESSFUL by a user", "API test") -->
                   <span class="method-name">feature</span>
-                  <span class="parameters">("CREATE a user","API test")</span>
-                  <div class="stack-trace">java.lang.RuntimeException: File not found: TestData/createUser.json
-	at Utilities.JsonUtils.readJsonFile(JsonUtils.java:19)
-	at mission.Tasks.API.CreateUser.createUser(CreateUser.java:15)
-	at mission.Steps.API.APIStepDefinition.iCreateUserWithFollowing(APIStepDefinition.java:157)
-	at ✽.I create a user with following &quot;Liza&quot; &quot;Sales&quot;(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/java/mission/Features/API-Test.feature:23)
-
+                  <span class="parameters">("LOGIN - UNSUCCESSFUL by a user","API test")</span>
+                  <div class="stack-trace">java.lang.AssertionError: expected:&lt;400&gt; but was:&lt;429&gt;
+	at mission.steps.API.APIStepDefinition.iShouldGetAResponseCodeOf(APIStepDefinition.java:230)
+	at ✽.I should get a response code of 400(file:///D:/Anish/AnishInterviewProject/MissionQaTest/src/test/resources/features/API-Test.feature:45)
+... Removed 5 stack frames
 </div> <!-- stack-trace -->
                   <em>
 (Runs Cucumber Feature)                  </em>
@@ -297,6 +257,26 @@
                   </a> <!-- feature("Should see the list of users with DELAYED RESPONSE", "API test") -->
                   <span class="method-name">feature</span>
                   <span class="parameters">("Should see the list of users with DELAYED RESPONSE","API test")</span>
+                  <em>
+(Runs Cucumber Feature)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="feature(&quot;Should see LIST USERS of all existing users&quot;, &quot;API test&quot;)">
+                  </a> <!-- feature("Should see LIST USERS of all existing users", "API test") -->
+                  <span class="method-name">feature</span>
+                  <span class="parameters">("Should see LIST USERS of all existing users","API test")</span>
+                  <em>
+(Runs Cucumber Feature)                  </em>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="feature(&quot;Should see SINGLE USER data&quot;, &quot;API test&quot;)">
+                  </a> <!-- feature("Should see SINGLE USER data", "API test") -->
+                  <span class="method-name">feature</span>
+                  <span class="parameters">("Should see SINGLE USER data","API test")</span>
                   <em>
 (Runs Cucumber Feature)                  </em>
                 </div> <!-- method-content -->
@@ -366,40 +346,40 @@ data.addRows(8);
 data.setCell(0, 0, 0)
 data.setCell(0, 1, 'feature')
 data.setCell(0, 2, 'mission.RunnerTest')
-data.setCell(0, 3, 3576);
+data.setCell(0, 3, 4841);
 data.setCell(1, 0, 1)
 data.setCell(1, 1, 'feature')
 data.setCell(1, 2, 'mission.RunnerTest')
-data.setCell(1, 3, 1277);
+data.setCell(1, 3, 3491);
 data.setCell(2, 0, 2)
 data.setCell(2, 1, 'feature')
 data.setCell(2, 2, 'mission.RunnerTest')
-data.setCell(2, 3, 438);
+data.setCell(2, 3, 526);
 data.setCell(3, 0, 3)
 data.setCell(3, 1, 'feature')
 data.setCell(3, 2, 'mission.RunnerTest')
-data.setCell(3, 3, 246);
+data.setCell(3, 3, 486);
 data.setCell(4, 0, 4)
 data.setCell(4, 1, 'feature')
 data.setCell(4, 2, 'mission.RunnerTest')
-data.setCell(4, 3, 7);
+data.setCell(4, 3, 448);
 data.setCell(5, 0, 5)
 data.setCell(5, 1, 'feature')
 data.setCell(5, 2, 'mission.RunnerTest')
-data.setCell(5, 3, 7);
+data.setCell(5, 3, 383);
 data.setCell(6, 0, 6)
 data.setCell(6, 1, 'feature')
 data.setCell(6, 2, 'mission.RunnerTest')
-data.setCell(6, 3, 6);
+data.setCell(6, 3, 281);
 data.setCell(7, 0, 7)
 data.setCell(7, 1, 'feature')
 data.setCell(7, 2, 'mission.RunnerTest')
-data.setCell(7, 3, 5);
+data.setCell(7, 3, 239);
 window.suiteTableData['Surefire_suite']= { tableData: data, tableDiv: 'times-div-Surefire_suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 5 seconds</span>
+              <span class="suite-total-time">Total running time: 10 seconds</span>
               <div id="times-div-Surefire_suite">
               </div> <!-- times-div-Surefire_suite -->
             </div> <!-- times-div -->
@@ -431,54 +411,50 @@ return data;
                 <span class="method-start">0 ms</span>
               </div> <!-- configuration-class before -->
               <div class="test-method">
-                <img src="failed.png">
-                </img>
                 <span class="method-name">feature("Should see LIST USERS of all existing users", "API test")</span>
-                <span class="method-start">327 ms</span>
+                <span class="method-start">1002 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
-                <img src="failed.png">
-                </img>
                 <span class="method-name">feature("Should see SINGLE USER data", "API test")</span>
-                <span class="method-start">1609 ms</span>
+                <span class="method-start">5847 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">feature("Should see SINGLE USER NOT FOUND error code", "API test")</span>
-                <span class="method-start">2047 ms</span>
+                <span class="method-start">6334 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">feature("CREATE a user", "API test")</span>
-                <span class="method-start">2294 ms</span>
+                <span class="method-start">6785 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">feature("CREATE a user", "API test")</span>
-                <span class="method-start">2301 ms</span>
+                <span class="method-start">7313 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">feature("LOGIN - SUCCESSFUL by a user", "API test")</span>
-                <span class="method-start">2308 ms</span>
+                <span class="method-start">7595 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <img src="failed.png">
                 </img>
                 <span class="method-name">feature("LOGIN - UNSUCCESSFUL by a user", "API test")</span>
-                <span class="method-start">2314 ms</span>
+                <span class="method-start">7978 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
                 <span class="method-name">feature("Should see the list of users with DELAYED RESPONSE", "API test")</span>
-                <span class="method-start">2320 ms</span>
+                <span class="method-start">8217 ms</span>
               </div> <!-- test-method -->
               <div class="configuration-class after">
                 <span class="method-name">tearDownClass</span>
-                <span class="method-start">5899 ms</span>
+                <span class="method-start">11710 ms</span>
               </div> <!-- configuration-class after -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->

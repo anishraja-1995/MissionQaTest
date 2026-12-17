@@ -9,12 +9,12 @@ import org.testng.annotations.Test;
 
 @CucumberOptions(
         features =
-                    "src/test/java/mission/Features/API-Test.feature",
-//                    "src/test/java/mission/Features/UI-Test.feature",
+                    "src/test/resources/features",
+
 
         glue = {"mission"},
 
-//        tags = "@API",
+        tags = "@API or @UI",
 
         plugin = {
                 "pretty",

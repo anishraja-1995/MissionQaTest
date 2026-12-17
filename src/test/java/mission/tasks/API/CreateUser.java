@@ -1,13 +1,20 @@
 
-package mission.Tasks.API;
+package mission.tasks.API;
 
+import Utilities.ClientApi;
 import Utilities.JsonUtils;
+import Utilities.SpecBuilder;
 import io.restassured.response.Response;
-import mission.JsonToPojo.CreateUserData;
+import io.restassured.specification.RequestSpecification;
+import mission.jsonToPojo.CreateUserData;
 
 import static io.restassured.RestAssured.given;
 
-public class CreateUser {
+public class CreateUser extends ClientApi{
+
+    public CreateUser(RequestSpecification requestSpec) {
+        super(requestSpec);
+    }
 
     public static Response createUser(String userName, String job) {
 
@@ -19,14 +26,8 @@ public class CreateUser {
         data.setName(userName);
         data.setJob(job);
 
+         return new ClientApi(SpecBuilder.getRequestSpec())
+                 .post("/api/users", data);
 
-
-        Response response = given()
-                .header("Content-Type", "application/json")
-                .body(requestBody)
-                .when()
-                .post("/users");
-
-        return response;
     }
 }

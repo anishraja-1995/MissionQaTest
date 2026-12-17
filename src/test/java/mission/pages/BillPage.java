@@ -1,5 +1,5 @@
 
-package mission.Pages;
+package mission.pages;
 
 import org.openqa.selenium.By;
 

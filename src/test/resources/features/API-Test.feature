@@ -1,5 +1,5 @@
+@API
 Feature: API test
-
 
   Scenario: Should see LIST USERS of all existing users
     Given I get the default list of users from Page 1

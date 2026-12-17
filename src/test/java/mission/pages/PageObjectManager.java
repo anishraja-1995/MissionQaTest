@@ -1,12 +1,4 @@
-package mission.Pages;
-
-import mission.Pages.LoginPage;
-
-import org.openqa.selenium.WebDriver;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Supplier;
+package mission.pages;
 
 public final class PageObjectManager {
 

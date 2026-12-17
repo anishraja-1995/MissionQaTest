@@ -1,7 +1,6 @@
 
 @UI
 Feature: Checkout items in the basket
-#  Please use home page of https://www.saucedemo.com/
 
   Scenario: Check item total cost and tax
     Given User am on the home page

@@ -3,7 +3,10 @@ package Utilities;
 import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.sun.tools.jxc.ConfigReader;
 import mission.BasePage;
@@ -34,6 +37,16 @@ public class UIUtils extends BasePage {
 //                Duration.ofSeconds(30)
 //        );
 //    }
+
+    private static Map<String, Object> memory = new HashMap<>();
+
+    public static void remember(String key, Object value) {
+        memory.put(key, value);
+    }
+
+    public static Object recall(String key) {
+        return memory.get(key);
+    }
 
     private static final int TIMEOUT = Integer.parseInt(LoadProp.getProperty("polling.timeout"));
 

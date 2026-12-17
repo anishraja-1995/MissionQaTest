@@ -6,7 +6,7 @@
       <class name="mission.RunnerTest">
         <methods>
           <include name="tearDownClass"/>
-          <include name="feature" invocation-numbers="0 1 2 3 4 5 6"/>
+          <include name="feature" invocation-numbers="2 3 4 5 6"/>
           <include name="setUpClass"/>
         </methods>
       </class> <!-- mission.RunnerTest -->
