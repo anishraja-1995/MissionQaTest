@@ -6,6 +6,7 @@ mission\pages\LoginPage.class
 mission\steps\ui\UIStepDefinition.class
 mission\steps\api\APIStepDefinition.class
 mission\pages\HomePageObjects.class
+mission\utils\ScenarioContext.class
 mission\RunnerTest.class
 mission\tasks\api\GetUsers.class
 mission\Hook.class

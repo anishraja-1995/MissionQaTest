@@ -9,6 +9,5 @@ import java.time.Duration;
 
 public class BasePage {
     public static WebDriver driver;
-    public static WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
-
+    public static WebDriverWait wait;
 }

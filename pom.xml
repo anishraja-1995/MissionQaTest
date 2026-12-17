@@ -154,6 +154,13 @@
             <version>2.6</version>
         </dependency>
 
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>7.20.1</version>
+            <scope>test</scope>
+        </dependency>
+
         <!-- Logging -->
 <!--        <dependency>-->
 <!--            <groupId>org.slf4j</groupId>-->

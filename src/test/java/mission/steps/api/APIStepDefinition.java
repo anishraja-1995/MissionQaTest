@@ -14,6 +14,7 @@ import mission.jsonToPojo.UserData;
 import mission.tasks.api.CreateUser;
 import mission.tasks.api.GetUsers;
 import mission.tasks.api.LoginUser;
+import mission.utils.ScenarioContext;
 import org.apache.commons.logging.Log;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -26,10 +27,11 @@ import static org.testng.AssertJUnit.assertEquals;
 
 public class APIStepDefinition {
 
-    Response response;
+    private final ScenarioContext context;
 
-    JsonObject json;
-    UserData data;
+    public APIStepDefinition(ScenarioContext context) {
+        this.context = context;
+    }
 
     private static final Logger logger =
             LogManager.getLogger(Log.class);
@@ -37,7 +39,8 @@ public class APIStepDefinition {
     @Given("I get the default list of users from Page {int}")
     public void iGetTheDefaultListOfUsers(int page) {
 
-         response = GetUsers.withPageNo(page);
+         Response response = GetUsers.withPageNo(page);
+         context.setResponse(response);
 
         Assert.assertEquals(
                 response.getStatusCode(),
@@ -46,8 +49,10 @@ public class APIStepDefinition {
         );
 
 
-          json = JsonParser.parseString(
+          JsonObject json = JsonParser.parseString(
                 response.asString()).getAsJsonObject();
+
+          context.setJson(json);
 
         int totalUsers = json.get("total").getAsInt();
 
@@ -65,7 +70,9 @@ public class APIStepDefinition {
     public void iGetTheListOfAllUsers() {
 
         List<String> userNames = new ArrayList<>();
-        response = GetUsers.fromPage();
+        Response response = GetUsers.fromPage();
+
+        context.setResponse(response);
 
         Assert.assertEquals(
                 response.getStatusCode(),
@@ -73,8 +80,10 @@ public class APIStepDefinition {
                 "Expected status code 200 but received a different status code"
         );
 
-        json = JsonParser.parseString(
+        JsonObject json = JsonParser.parseString(
                 response.asString()).getAsJsonObject();
+
+        context.setJson(json);
 
         int totalPages = json.get("total_pages").getAsInt();
 
@@ -95,10 +104,12 @@ public class APIStepDefinition {
     @Then("I should see total users count equals the number of user ids")
     public void iShouldMatchTotalCount() {
 
-        response = GetUsers.fromPage();
+       Response response = GetUsers.fromPage();
+       context.setResponse(response);
 
-        json = JsonParser.parseString(
+        JsonObject json = JsonParser.parseString(
                 response.asString()).getAsJsonObject();
+        context.setJson(json);
 
         int totalUsers = json.get("total").getAsInt();
         int totalPages = json.get("total_pages").getAsInt();
@@ -134,21 +145,24 @@ public class APIStepDefinition {
     @Given("I make a search for user {int}")
     public void iMakeASearchForUser(int userId) {
 
-        response = GetUsers.getUserById(userId);
-
+        Response response = GetUsers.getUserById(userId);
+        context.setResponse(response);
         Gson gson = new Gson();
 
         JsonObject  json = JsonParser.parseString(
                 response.asString()).getAsJsonObject();
 
         JsonObject dataObject = json.getAsJsonObject("data");
-        data = gson.fromJson(dataObject, UserData.class);
+        UserData data = gson.fromJson(dataObject, UserData.class);
+        context.setData(data);
 
 
     }
 
     @Then("I should see the following user data")
     public void IShouldSeeFollowingUserData(DataTable dataTable) {
+
+        Response response = context.getResponse();
 
         Assert.assertEquals(
                 response.getStatusCode(),
@@ -158,6 +172,8 @@ public class APIStepDefinition {
 
         List<Map<String, String>> expectedUser =
                 dataTable.asMaps(String.class, String.class);
+
+        UserData data = context.getData();
 
         String actualFirstName = data.getFirstName();
         String actualLastName = data.getEmail();
@@ -171,6 +187,7 @@ public class APIStepDefinition {
     @Then("I receive error code {int} in response")
     public void iReceiveErrorCodeInResponse(int expectedResponseCode) {
 
+           Response response = context.getResponse();
            Assert.assertEquals(response.getStatusCode(), expectedResponseCode);
            logger.info("The Status Code is : " + response.getStatusCode());
     }
@@ -178,7 +195,8 @@ public class APIStepDefinition {
     @Given("I create a user with following {string} {string}")
     public void iCreateUserWithFollowing(String sUsername, String sJob) {
 
-        response = CreateUser.createUser(sUsername, sJob);
+        Response response = CreateUser.createUser(sUsername, sJob);
+        context.setResponse(response);
         Assert.assertEquals(
                 response.getStatusCode(),
                 201,
@@ -193,6 +211,7 @@ public class APIStepDefinition {
         String name = expectedData.get(0).get("name");
         String job = expectedData.get(0).get("job");
 
+        Response response = context.getResponse();
         JsonPath jsonPath = response.jsonPath();
 
         for (String field : expectedData.get(0).keySet()) {
@@ -216,13 +235,15 @@ public class APIStepDefinition {
         List<Map<String, String>> loginData = dataTable.asMaps();
         String email = loginData.get(0).get("Email");
         String password = loginData.get(0).get("Password");
-        response = LoginUser.login(email, password);
+        Response response = LoginUser.login(email, password);
+        context.setResponse(response);
     }
 
     @Given("I wait for the user list to load")
     public void iWaitForUserListToLoad() {
 
-        response = GetUsers.getUsersWithDelay();
+        Response response = GetUsers.getUsersWithDelay();
+        context.setResponse(response);
 
         Assert.assertTrue(
                 response.time()>=3000,
@@ -233,6 +254,9 @@ public class APIStepDefinition {
     @Then("I should see that every user has a unique id")
     public void iShouldSeeThatEveryUserHasAUniqueID() {
         // Please not that we need to check all values are unique in the list.
+
+        Response response = context.getResponse();
+
         List<Integer> userIds =
                 response.jsonPath().getList("data.id", Integer.class);
 
@@ -249,6 +273,7 @@ public class APIStepDefinition {
 
     @Then("I should get a response code of {int}")
     public void iShouldGetAResponseCodeOf(int expectedResponseCode) {
+        Response response = context.getResponse();
         int actualStatusCode = response.getStatusCode();
         Assert.assertEquals(actualStatusCode, expectedResponseCode, "Expected Status code Mismatch");
     }
@@ -256,6 +281,7 @@ public class APIStepDefinition {
     @And("I should see the following response message:")
     public void iShouldSeeTheFollowingResponseMessage(DataTable dataTable) {
 
+        Response response = context.getResponse();
         Map<String, String> expectedData = dataTable.asMap();
         String expectedError = expectedData.get("error");
 

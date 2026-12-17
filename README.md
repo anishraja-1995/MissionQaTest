@@ -95,7 +95,7 @@ Key capabilities:
 Open the terminal in the project root directory and execute:
 
 ```bash
-mvn clean test
+mvn clean test -DTest=RunnerTest
 ```
 
 ### Execute Using IDE

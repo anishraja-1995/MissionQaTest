@@ -78,27 +78,27 @@ public class UIStepDefinition {
         AddItemsToCart.addItems(itemsList);
     }
 
-//    @Given("I should see {int} items added to the shopping cart")
-//    public void i_should_see_items_added_to_the_shopping_cart(int noOfItems) {
-//        UIUtils.staticWaitFor(3);
-//        List<String> productList =  (List<String>) UIUtils.recall("OriginalProductList");
-//        List<String> removedProducts = (List<String>) UIUtils.recall("RemovedProductList");
-//        UIUtils.waitForElementIsVisible(driver, homePage.getCartIcon());
-//        int noOfCartItems = Integer.parseInt(UIUtils.getText(homePage.getCartIcon()));
-//
-//         Assert.assertEquals(noOfCartItems, noOfItems, "Items quantity is mismatching");
-//        productList.removeAll(removedProducts);
-//
-//        List<WebElement> products = UIUtils.findMultipleElements(shoppingCartPage.getCartProducts());
-//
-//        List<String> actualProductList = new ArrayList<>();
-//
-//        for (WebElement product : products) {
-//            actualProductList.add(product.getText().trim());
-//        }
-//        Assert.assertEquals(actualProductList, productList,
-//                "Actual product list does not match expected product list");
-//        }
+    @Given("I should see {int} items added to the shopping cart after removing")
+    public void i_should_see_items_added_to_the_shopping_cart_after_removing(int noOfItems) {
+        UIUtils.staticWaitFor(3);
+        List<String> productList =  (List<String>) UIUtils.recall("OriginalProductList");
+        List<String> removedProducts = (List<String>) UIUtils.recall("RemovedProductList");
+        UIUtils.waitForElementIsVisible(driver, homePage.getCartIcon());
+        int noOfCartItems = Integer.parseInt(UIUtils.getText(homePage.getCartIcon()));
+
+         Assert.assertEquals(noOfCartItems, noOfItems, "Items quantity is mismatching");
+         productList.removeAll(removedProducts);
+
+        List<WebElement> products = UIUtils.findMultipleElements(shoppingCartPage.getCartProducts());
+
+        List<String> actualProductList = new ArrayList<>();
+
+        for (WebElement product : products) {
+            actualProductList.add(product.getText().trim());
+        }
+        Assert.assertEquals(actualProductList, productList,
+                "Actual product list does not match expected product list");
+        }
 
 
 

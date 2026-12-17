@@ -16,18 +16,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 public class UIUtils extends BasePage {
 
 
-//    public static WebDriver driver;
-//    public static WebDriverWait wait;
-
-//    public UIUtils(WebDriver driver) {
-//
-//        this.driver = driver;
-//
-//        this.wait = new WebDriverWait(
-//                driver,
-//                Duration.ofSeconds(30)
-//        );
-//    }
 
     private static Map<String, Object> memory = new HashMap<>();
 
@@ -46,7 +34,7 @@ public class UIUtils extends BasePage {
 
 
     public static void clickTheElement(WebElement element) {
-        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(30));
+
         WebElement clickableElement = wait.until(
                 ExpectedConditions.elementToBeClickable(element)
         );
@@ -56,21 +44,19 @@ public class UIUtils extends BasePage {
     }
 
     public static void enterText(WebElement element, String value) {
-        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(30));
+
         WebElement TargetElement = wait.until(
                 ExpectedConditions.visibilityOf(element)
         );
-
         TargetElement.clear();
         TargetElement.sendKeys(value);
     }
 
     public static String getText(WebElement element) {
-        WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(30));
+
         WebElement targetElement = wait.until(
                 ExpectedConditions.visibilityOf(element)
         );
-
         return targetElement.getText();
 
     }

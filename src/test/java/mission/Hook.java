@@ -8,10 +8,12 @@ import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.NoSuchSessionException;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.io.File;
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.time.Duration;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
@@ -25,6 +27,7 @@ public class Hook extends BasePage {
     public void initializeTest() {
         browsersetup.selectBrowser();
         driver.manage().deleteAllCookies();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(30));
 //        driver.manage().timeouts().pageLoadTimeout(WAIT_SEC, TimeUnit.SECONDS);
 //        driver.manage().timeouts().implicitlyWait(WAIT_SEC, TimeUnit.SECONDS);
 //        driver.manage().timeouts().setScriptTimeout(WAIT_SEC, TimeUnit.SECONDS);
