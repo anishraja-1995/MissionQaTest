@@ -14,10 +14,11 @@ import org.testng.annotations.Test;
 
         glue = {"mission"},
 
-        tags = "@API or @UI",
+        tags = "@UI or @API",
 
         plugin = {
                 "pretty",
+                "html:target/cucumber-reports/cucumber.html",
                 "html:target/cucumber-reports/cucumber-pretty.html",
                 "json:target/cucumber-reports/CucumberTestReport.json",
                 "rerun:target/cucumber-reports/rerun.txt",
@@ -37,10 +38,6 @@ public class RunnerTest {
         testNGCucumberRunner = new TestNGCucumberRunner(this.getClass());
     }
 
-//    @Test(groups = "cucumber", description = "Runs Cucumber Feature", dataProvider = "features")
-//    public void feature(CucumberFeatureWrapper cucumberFeature) {
-//        testNGCucumberRunner.runCucumber(cucumberFeature.getCucumberFeature());
-//    }
 
     @Test(groups = "cucumber", description = "Runs Cucumber Feature", dataProvider = "features")
     public void feature(PickleWrapper pickle,

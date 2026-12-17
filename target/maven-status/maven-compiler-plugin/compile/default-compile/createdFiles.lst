@@ -1,10 +1,10 @@
 mission\iniClass.class
+utilities\JsonUtils.class
 mission\BasePage.class
 mission\BrowserSetup.class
 mission\SamplePage.class
-Utilities\ClientApi.class
+utilities\UIUtils.class
 mission\HomePage.class
-Utilities\JsonUtils.class
 mission\LoadProp.class
-Utilities\SpecBuilder.class
-Utilities\UIUtils.class
+utilities\ClientApi.class
+utilities\SpecBuilder.class

@@ -36,20 +36,39 @@ public class Hook extends BasePage {
      */
     @After("@UI")
     public void screenshot(Scenario scenario) {
-        String screenShotFilename = scenario.getName().replace(" ", "")
-                + new Timestamp(new Date().getTime()).toString().replaceAll("[^a-zA-Z0-9]", "")
-                + "_" + LoadProp.getProperty("Browser") + ".jpg";
-        File scrFile = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-        try {
-            FileUtils.copyFile(scrFile, new File(LoadProp.getProperty("ScreenshotLocation") + screenShotFilename));
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        if (scenario.isFailed()) {
+
+            String screenShotFilename = scenario.getName().replace(" ", "")
+                    + new Timestamp(new Date().getTime()).toString()
+                    .replaceAll("[^a-zA-Z0-9]", "")
+                    + "_" + LoadProp.getProperty("Browser") + ".jpg";
+
+            try {
+
+                byte[] screenshotBytes = ((TakesScreenshot) driver)
+                        .getScreenshotAs(OutputType.BYTES);
+
+                scenario.attach(
+                        screenshotBytes,
+                        "image/png",
+                        scenario.getName()
+                );
+
+                FileUtils.copyFile(
+                        new File(LoadProp.getProperty("ScreenshotLocation")
+                                + screenShotFilename),
+                        new File(LoadProp.getProperty("ScreenshotLocation")
+                                + screenShotFilename)
+                );
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
-        driver.close();
-        //Handling the NoSuchSessionException with Firefox browser after close
-        try {
+
+        if (driver != null) {
             driver.quit();
-        } catch (NoSuchSessionException ex) {
         }
     }
 }

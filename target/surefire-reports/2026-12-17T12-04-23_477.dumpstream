@@ -1,5 +1,0 @@
-# Created at 2026-12-17T12:04:23.877
-Boot Manifest-JAR contains absolute paths in classpath 'D:\Anish\AnishInterviewProject\MissionQaTest\target\test-classes'
-Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
-'other' has different root
-

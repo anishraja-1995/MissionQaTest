@@ -1,48 +1,70 @@
-
 package mission.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import java.util.List;
 
 public class ShoppingCart {
 
-    private final By cartLabel =
-            By.xpath("//span[text() = 'Your Cart']");
+    private WebDriver driver;
 
-    private final By allProductsQty=
-            By.xpath("//div[@data-test = 'item-quantity']");
-
-    private final By cartProducts=
-            By.xpath("//div[@class = 'inventory_item_name']");
-
-    private final By checkout=
-            By.xpath("//button[@id= 'checkout']");
-
-
-    public By getRemoveProduct(String productName) {
-        return By.xpath(" //div[text() = '" + productName +"']/parent::a/following-sibling::div//button");
+    public ShoppingCart(WebDriver driver) {
+        PageFactory.initElements(driver, this);
     }
 
-    public By getAllProductsInCart(String productName) {
-        return By.xpath("//div[@class = '"+ productName +"']");
+    @FindBy(xpath = "//span[text()='Your Cart']")
+    private WebElement cartLabel;
+
+    @FindBy(xpath = "//div[@data-test='item-quantity']")
+    private List<WebElement> allProductsQty;
+
+    @FindBy(xpath = "//div[@class='inventory_item_name']")
+    private List<WebElement> cartProducts;
+
+    @FindBy(id = "checkout")
+    private WebElement checkout;
+
+
+    private By getRemoveProduct(String productName) {
+        return By.xpath(
+                "//div[text()='" + productName +
+                        "']/parent::a/following-sibling::div//button"
+        );
     }
 
 
+    private By getAllProductsInCart(String productName) {
+        return By.xpath(
+                "//div[@class='inventory_item_name' and text()='" +
+                        productName + "']"
+        );
+    }
 
-    public By getCartLabel() {
+
+    public WebElement getCartLabel() {
         return cartLabel;
     }
-    public By getAllProductsQty() {
+
+    public List<WebElement> getAllProductsQty() {
         return allProductsQty;
     }
-    public By getCartProducts() {
+
+    public List<WebElement> getCartProducts() {
         return cartProducts;
     }
-    public By getCheckout() {
+
+    public WebElement getCheckout() {
         return checkout;
     }
 
-    public ShoppingCart() {
-        super();
+    public void removeProduct(WebDriver driver, String productName) {
+        driver.findElement(getRemoveProduct(productName)).click();
     }
+
+
 
 }

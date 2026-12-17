@@ -1,31 +1,53 @@
-
 package mission.pages;
 
+import utilities.UIUtils;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 public class HomePageObjects {
 
-    private final By productsLabel =
-            By.xpath("//span[text() = 'Products']");
+    private WebDriver driver;
 
-    private final By cartIcon=
-            By.xpath("//span[@class = 'shopping_cart_badge']");
+    public HomePageObjects(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
 
+    @FindBy(xpath = "//span[text()='Products']")
+    private WebElement productsLabel;
+
+    @FindBy(xpath = "//span[@class='shopping_cart_badge']")
+    private WebElement cartIcon;
 
 
     public By getAddToCartUsingProductName(String productName) {
-        return By.xpath("//div[text() = '" + productName + "']/ancestor::div[@class='inventory_item_label']/following-sibling::div//button");
+        return By.xpath(
+                "//div[text()='" + productName +
+                        "']/ancestor::div[@class='inventory_item_label']" +
+                        "/following-sibling::div//button"
+        );
     }
 
 
-    public By getProductsLabel() {
+    public HomePageObjects addToCart(String productName) {
+
+        UIUtils.clickTheElement(
+                driver.findElement(getAddToCartUsingProductName(productName))
+        );
+
+        return this;
+    }
+
+
+    public WebElement getProductsLabel() {
         return productsLabel;
     }
-    public By getCartIcon() {
+
+    public WebElement getCartIcon() {
         return cartIcon;
-    }
-    public HomePageObjects() {
-        super();
     }
 
 }

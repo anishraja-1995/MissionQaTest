@@ -33,7 +33,11 @@ public class BrowserSetup extends BasePage {
         if (browser.equalsIgnoreCase("Chrome") || browser.equalsIgnoreCase("chromeWindows")) {
             //System.setProperty("webdriver.chrome.driver", CHROME_WIN);
             WebDriverManager.chromedriver().setup();
-            driver = new ChromeDriver();
+
+            ChromeOptions options = new ChromeOptions();
+            options.addArguments("--incognito");
+            options.addArguments("--start-maximized");
+            driver = new ChromeDriver(options);
         } else if (browser.equalsIgnoreCase("edge")) {
             //System.setProperty("webdriver.edge.driver", EDGE);
             WebDriverManager.edgedriver().setup();

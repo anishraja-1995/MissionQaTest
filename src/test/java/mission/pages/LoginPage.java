@@ -1,34 +1,39 @@
-
 package mission.pages;
 
-import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
 
 public class LoginPage {
 
-    private final By username =
-            By.id("user-name");
+    private WebDriver driver;
 
-    private final By password =
-            By.id("password");
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
 
-    private final By loginButton =
-            By.id("login-button");
+    @FindBy(id = "user-name")
+    private WebElement username;
+
+    @FindBy(id = "password")
+    private WebElement password;
+
+    @FindBy(id = "login-button")
+    private WebElement loginButton;
 
 
-    public By getUsername() {
+    public WebElement getUsername() {
         return username;
     }
 
-    public By getPassword() {
+    public WebElement getPassword() {
         return password;
     }
 
-    public By getLoginButton() {
+    public WebElement getLoginButton() {
         return loginButton;
-    }
-
-    public LoginPage() {
-        super();
     }
 
 }
